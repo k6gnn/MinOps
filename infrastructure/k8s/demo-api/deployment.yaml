@@ -24,7 +24,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: demo-api
-          image: demo-api
+          image: demo-api:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

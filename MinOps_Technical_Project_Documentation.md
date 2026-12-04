@@ -3,8 +3,8 @@
 **Working title:** AI-Powered Intelligent Infrastructure Operations Platform  
 **Repository:** <https://github.com/k6gnn/MinOps>  
 **Documentation status:** Project design and implementation specification  
-**Last updated:** 5 November 2026  
-**Current implementation stage:** Phase 1 complete (demo API with fault-simulation switch, structured logging, automated tests and pinned dependencies). Phase 2 complete: a hardened multi-stage Dockerfile exists; CI now builds the image, smoke-tests /healthz and runs a Trivy scan.
+**Last updated:** 4 December 2026  
+**Current implementation stage:** Phase 1 complete (demo API with fault-simulation switch, structured logging, automated tests and pinned dependencies). Phase 2 complete: a hardened multi-stage Dockerfile exists; CI now builds the image, smoke-tests /healthz and runs a Trivy scan. Phase 3 complete: the demo API runs on a local k3d cluster (one tainted server, two agents) with hardened manifests, probes, resource requests/limits, topology spread and ConfigMap-driven fault simulation.
 
 > **Status and accuracy note**  
 > This document describes the intended design, architecture, requirements, and implementation roadmap for MinOps. It is not a claim that the platform or its planned components already exist. Unless a section explicitly says otherwise, features described below are proposed or planned. The implementation should be updated incrementally, and this document should be revised whenever an architectural decision changes.
@@ -1444,7 +1444,7 @@ Exit criteria:
 
 Planned work:
 
-- Establish Docker Desktop/WSL2 environment.
+- Establish the local container environment (planned as Docker Desktop/WSL2 on Windows; now native Docker on Linux).
 - Create the local k3d cluster with one server and two agents.
 - Configure cluster access.
 - Deploy the demo API using Kubernetes resources.

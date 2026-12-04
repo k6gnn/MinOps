@@ -22,9 +22,21 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: demo-api
+          nodeTaintsPolicy: Honor
+          matchLabelKeys: [pod-template-hash]
       containers:
         - name: demo-api
           image: demo-api:1.0.0
+          envFrom:
+            - configMapRef:
+                name: demo-api-config
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -33,6 +45,7 @@ spec:
             httpGet:
               path: /readyz
               port: http
+            initialDelaySeconds: 2
             periodSeconds: 5
             failureThreshold: 2
           livenessProbe:
@@ -47,7 +60,7 @@ spec:
               cpu: 50m
               memory: 64Mi
             limits:
-              cpu: 250m
+              cpu: 500m
               memory: 128Mi
           securityContext:
             runAsNonRoot: true

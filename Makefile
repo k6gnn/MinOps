@@ -3,7 +3,7 @@ APP_DIR := applications/demo-api
 IMAGE   := demo-api
 CLUSTER := minops
 
-PYTHON_IMAGE := python:3.11.18-alpine3.24@sha256:09d17d5e4c16d0a7a1eea690bcb7c6ab8616b211f8421e429e97c1bef5bd0ed2
+PYTHON_IMAGE := python:3.11.18-alpine3.24@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1
 PIP_COMPILE  := pip-compile --quiet --generate-hashes --allow-unsafe --strip-extras
 
 .PHONY: install lock test run run-faults docker-build docker-run cluster-image

@@ -1,4 +1,4 @@
-FROM python:3.11.18-alpine3.24@sha256:09d17d5e4c16d0a7a1eea690bcb7c6ab8616b211f8421e429e97c1bef5bd0ed2 AS builder
+FROM python:3.11.18-alpine3.24@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1 AS builder
 
 WORKDIR /app
 
@@ -19,7 +19,7 @@ COPY requirements.txt .
 # --only-binary keeps the build compiler-free: every package must ship a prebuilt musl wheel
 RUN pip --python /opt/venv/bin/python install --require-hashes --no-deps --only-binary=:all: -r requirements.txt
 
-FROM python:3.11.18-alpine3.24@sha256:09d17d5e4c16d0a7a1eea690bcb7c6ab8616b211f8421e429e97c1bef5bd0ed2 AS runner
+FROM python:3.11.18-alpine3.24@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1 AS runner
 
 WORKDIR /app
 
@@ -28,6 +28,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/opt/venv/bin:$PATH" \
     DEMO_API_FAULT_SIMULATION_ENABLED=false
+
+# The base image can lag behind Alpine security fixes, so OS packages are upgraded at build
+# time. Trade-off: a later rebuild of the same commit may pick up newer patch releases.
+RUN apk upgrade --no-cache
 
 # Packaging tools are not needed at runtime: removing pip and setuptools (which vendors
 # wheel and jaraco.context) drops their CVEs and leaves no installer inside the container

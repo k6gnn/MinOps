@@ -1,0 +1,12 @@
+# infrastructure/k8s/demo-api/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-api-config
+  labels:
+    app.kubernetes.io/name: demo-api
+    app.kubernetes.io/part-of: minops
+data:
+  # Local k3d cluster only: exposes the /demo/* fault endpoints for Phase 3 failure scenarios.
+  # Never enable this in a shared or production environment.
+  DEMO_API_FAULT_SIMULATION_ENABLED: "true"

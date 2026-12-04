@@ -1,0 +1,16 @@
+# infrastructure/k8s/demo-api/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-api
+  labels:
+    app.kubernetes.io/name: demo-api
+    app.kubernetes.io/part-of: minops
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: demo-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

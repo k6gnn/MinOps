@@ -11,7 +11,8 @@ The full design, architecture and roadmap are in [MinOps_Technical_Project_Docum
 | 0 | Repository and architecture foundation | Done |
 | 1 | Demo application | Done |
 | 2 | Containerization | Done |
-| 3+ | Kubernetes, observability, ML, incidents, AI diagnosis, remediation | Planned |
+| 3 | Local Kubernetes (k3d cluster, demo API manifests) | Done |
+| 4+ | Observability, ML, incidents, AI diagnosis, remediation | Planned |
 
 ## Repository layout
 
@@ -21,7 +22,9 @@ The full design, architecture and roadmap are in [MinOps_Technical_Project_Docum
 | `Dockerfile` | Container image for the demo API (build from the repository root) |
 | `requirements.in` / `requirements-dev.in` / `requirements-build.in` | Top-level runtime, development and image-build (pip) dependencies (edit these) |
 | `requirements.txt` / `requirements-dev.txt` / `requirements-build.txt` | Generated, fully pinned and hashed locks (never edit by hand; see [Dependencies](#dependencies)) |
-| `infrastructure/`, `monitoring/`, `ml/`, `services/`, `docs/` | Reserved for later phases |
+| `infrastructure/k3d/` | Local k3d cluster config (1 server, 2 agents, pinned k3s version) |
+| `infrastructure/k8s/demo-api/` | Demo API Deployment, Service and local-only ConfigMap |
+| `monitoring/`, `ml/`, `services/`, `docs/` | Reserved for later phases |
 
 ## Quick start
 

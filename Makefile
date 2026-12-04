@@ -1,7 +1,9 @@
 # Developer shortcuts for the demo API (GNU Make). Run from the repository root.
-APP_DIR := applications/demo-api
-IMAGE   := demo-api
-CLUSTER := minops
+APP_DIR       := applications/demo-api
+IMAGE_NAME    := demo-api
+IMAGE_VERSION := 1.0.0
+IMAGE         := $(IMAGE_NAME):$(IMAGE_VERSION)
+CLUSTER       := minops
 
 PYTHON_IMAGE := python:3.11.18-alpine3.24@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1
 PIP_COMPILE  := pip-compile --quiet --generate-hashes --allow-unsafe --strip-extras
